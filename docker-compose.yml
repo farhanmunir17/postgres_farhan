@@ -1,0 +1,32 @@
+services:
+  postgres_farhan:
+    image: postgres:15
+    container_name: postgres_farhan
+    env_file:
+      - .env
+    ports:
+      - "22110:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - postgres_network
+
+  pgadmin_farhan:
+    image: dpage/pgadmin4
+    container_name: pgadmin_farhan
+    env_file:
+      - .env
+    ports:
+      - "44110:80"
+    depends_on:
+      - postgres_farhan
+    networks:
+      - postgres_network
+
+volumes:
+  postgres_data:
+
+networks:
+  postgres_network:
+    driver: bridge
+ 

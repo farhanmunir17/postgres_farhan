@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # farhanmunirr17-project
 
 
@@ -91,3 +92,30 @@ For open source projects, say how it is licensed.
 
 ## Project status
 If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+=======
+# PostgreSQL + PGAdmin Docker Setup (Farhan Munir)
+
+## Port
+- PostgreSQL: 22110
+- PGAdmin4: 44110
+
+## Environment
+- User: postgres
+- Password: ifunggul
+
+## Scripts
+1. **create_schema_table.sql**
+   - Membuat schema SALAM dan tabel mahasiswas dengan primary key, unique, dan check constraint.
+
+2. **create_roles.sql**
+   - Membuat 3 user:
+     - backend_dev → CRUD all tables
+     - bi_dev → read-only
+     - data_engineer → create, modify, drop objects + CRUD
+
+## Cara Jalankan
+```bash
+docker-compose up -d
+psql -U postgres -h localhost -p 22110 -d postgres -f create_schema_table.sql
+psql -U postgres -h localhost -p 22110 -d postgres -f create_roles.sql
+>>>>>>> 393dd57 (first-commit)
